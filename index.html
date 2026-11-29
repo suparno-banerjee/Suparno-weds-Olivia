@@ -221,7 +221,7 @@ const IL={
 h:`<image href="${D.h}" x="0" y="0" width="200" height="110" preserveAspectRatio="xMidYMid meet"/>`,
 b:`<image href="${D.b}" x="0" y="0" width="200" height="110" preserveAspectRatio="xMidYMid meet"/>`,
 w:`<image href="${D.w}" x="0" y="0" width="200" height="110" preserveAspectRatio="xMidYMid meet"/>`,
-r:`<image href="${D.r}" x="0" y="0" width="200" height="110" preserveAspectRatio="xMidYMid meet"/>`;
+r:`<image href="${D.r}" x="0" y="0" width="200" height="110" preserveAspectRatio="xMidYMid meet"/>`};
 const F=[['h','Haldi','Tuesday, 09 March 2027','8:00 AM onwards','','Yellow'],['b','Baraat','Tuesday, 09 March 2027','5:00 PM','Kulti Club','Traditional'],['w','Wedding &amp; Pheras','Tuesday, 09 March 2027','8:00 PM onwards','Kulti Club','Traditional'],['r','Reception','Thursday, 11 March 2027','7:00 PM onwards','Bagrai Lodge','Western / Indo-Western / Traditional']];
 const trk=$('#trk');trk.innerHTML=F.map(f=>`<div class="card"><svg viewBox="0 0 200 110">${IL[f[0]]}</svg><h3>${f[1]}</h3><small>DATE</small><span>${f[2]}</span><small>TIME</small><span>${f[3]}</span>${f[4]?`<small>VENUE</small><span>${f[4]}</span>`:''}<small>DRESS CODE</small><span>${f[5]}</span></div>`).join('');
 function tilt(){const r=trk.getBoundingClientRect(),c=r.left+r.width/2;[...trk.children].forEach(e=>{const b=e.getBoundingClientRect(),d=(b.left+b.width/2-c)/b.width,a=Math.min(Math.abs(d),1.4);e.style.transform=`rotateY(${-d*32}deg) scale(${1-a*.1})`;e.style.opacity=1-a*.3})}
