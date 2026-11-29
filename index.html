@@ -174,7 +174,7 @@ h2.t{font:600 clamp(24px,7vw,32px) 'Playfair Display',serif;margin-bottom:6px}
 </div></div>
 
 <script>
-const D={"e":"envelope.jpg","h":"haldi.png","b":"baraat.png","w":"pheras.png","p":["photo1.jpg", "photo2.jpg", "photo3.jpg", "photo4.jpg", "photo5.jpg", "photo6.jpg"]};
+const D={"e":"envelope.jpg","h":"haldi.png","b":"baraat.png","w":"pheras.png","r":"reception.png","p":["photo1.jpg", "photo2.jpg", "photo3.jpg", "photo4.jpg", "photo5.jpg", "photo6.jpg"]};
 const $=s=>document.querySelector(s),ADDR='Kulti Club, Kulti, West Bengal';
 const mar=(st,sh)=>{const n=sh?3:5,h=24+n*28;let c='';for(let i=0;i<n;i++)c+=`<use href="#mg" x="2" y="${20+i*28}" width="26" height="26"/>`;return `<svg class="dc mg" style="top:0;${st}" width="30" height="${h}" viewBox="0 0 30 ${h}"><line x1="15" y1="0" x2="15" y2="${h}" stroke="#8a6a1c"/>${c}</svg>`};
 const ro=(st,rot)=>`<svg class="dc rs" style="${st};transform:rotate(${rot}deg)" viewBox="0 0 100 100"><use href="#rose"/></svg>`;
@@ -221,7 +221,7 @@ const IL={
 h:`<image href="${D.h}" x="0" y="0" width="200" height="110" preserveAspectRatio="xMidYMid meet"/>`,
 b:`<image href="${D.b}" x="0" y="0" width="200" height="110" preserveAspectRatio="xMidYMid meet"/>`,
 w:`<image href="${D.w}" x="0" y="0" width="200" height="110" preserveAspectRatio="xMidYMid meet"/>`,
-r:`<rect width="200" height="110" fill="#4d1220"/><path d="M0 14q50 22 100 0t100 0" fill="none" stroke="#f0d98f" stroke-width="1.5"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<circle cx="${14+i*21}" cy="${22+Math.sin(i*1.6)*8}" r="2.4" fill="#ffe9a8"/>`).join('')}<path d="M100 0v26" stroke="#c9a24b"/><path d="M72 46q28-30 56 0z" fill="#c9a24b"/><path d="M80 46v14M100 46v20M120 46v14" stroke="#ffe9a8" stroke-width="3"/><circle cx="80" cy="64" r="3" fill="#ffd25a"/><circle cx="100" cy="70" r="3" fill="#ffd25a"/><circle cx="120" cy="64" r="3" fill="#ffd25a"/><use href="#rose" x="2" y="58" width="52" height="52"/><use href="#rose" x="146" y="58" width="52" height="52"/>`};
+r:`<image href="${D.r}" x="0" y="0" width="200" height="110" preserveAspectRatio="xMidYMid meet"/>`;
 const F=[['h','Haldi','Tuesday, 09 March 2027','8:00 AM onwards','','Yellow'],['b','Baraat','Tuesday, 09 March 2027','5:00 PM','Kulti Club','Traditional'],['w','Wedding &amp; Pheras','Tuesday, 09 March 2027','8:00 PM onwards','Kulti Club','Traditional'],['r','Reception','Thursday, 11 March 2027','7:00 PM onwards','Bagrai Lodge','Western / Indo-Western / Traditional']];
 const trk=$('#trk');trk.innerHTML=F.map(f=>`<div class="card"><svg viewBox="0 0 200 110">${IL[f[0]]}</svg><h3>${f[1]}</h3><small>DATE</small><span>${f[2]}</span><small>TIME</small><span>${f[3]}</span>${f[4]?`<small>VENUE</small><span>${f[4]}</span>`:''}<small>DRESS CODE</small><span>${f[5]}</span></div>`).join('');
 function tilt(){const r=trk.getBoundingClientRect(),c=r.left+r.width/2;[...trk.children].forEach(e=>{const b=e.getBoundingClientRect(),d=(b.left+b.width/2-c)/b.width,a=Math.min(Math.abs(d),1.4);e.style.transform=`rotateY(${-d*32}deg) scale(${1-a*.1})`;e.style.opacity=1-a*.3})}
