@@ -121,6 +121,16 @@ h2.t{font:600 clamp(24px,7vw,32px) 'Playfair Display',serif;margin-bottom:6px}
 #toast{position:absolute;left:50%;bottom:30px;transform:translate(-50%,30px);background:#4d1220;color:var(--gl);padding:10px 18px;border-radius:20px;font-size:12px;opacity:0;transition:.4s;z-index:40;pointer-events:none;white-space:nowrap}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){.bg,.mg,.env,.pin,.sp{animation:none}}
+#rsvp{background:linear-gradient(var(--iv),var(--bl))}
+.rs-f{width:100%;max-width:340px;text-align:left}
+.rs-f .l{display:block;font-size:10px;letter-spacing:1.5px;color:#9b7a2c;margin:12px 0 5px;text-transform:uppercase}
+.rs-f input,.rs-f textarea{width:100%;padding:11px 12px;border:1px solid var(--g);border-radius:10px;background:#fffdf6;font:16px Montserrat,sans-serif;color:var(--w);outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{padding:8px 13px;border:1px solid var(--g);border-radius:20px;font-size:12px;background:#fff9;cursor:pointer;user-select:none;transition:.2s}
+.chip.on{background:linear-gradient(#f6e3a0,#c9a24b);color:#4d1220;font-weight:500}
+.stp{display:flex;align-items:center;gap:14px}.stp b{width:34px;height:34px;border:1px solid var(--g);border-radius:50%;text-align:center;line-height:31px;font-size:20px;cursor:pointer;user-select:none}
+.stp span{font:600 20px 'Playfair Display',serif;min-width:24px;text-align:center}
+#rb{text-align:center;margin-top:14px}#rb .btn{display:block;margin:8px auto;max-width:300px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <radialGradient id="rg" cx="40%" cy="35%"><stop offset="0" stop-color="#ee6a82"/><stop offset=".55" stop-color="#b02a47"/><stop offset="1" stop-color="#5c0f20"/></radialGradient>
@@ -174,6 +184,14 @@ h2.t{font:600 clamp(24px,7vw,32px) 'Playfair Display',serif;margin-bottom:6px}
 <p class="sm" style="font-size:10px;color:#9b7a2c">Tap the map to open Google Maps</p>
 <div style="margin-top:8px"><a class="btn" href="https://maps.app.goo.gl/7ub1khFaqeYFMUb9A" target="_blank" rel="noopener">Get Directions</a><span class="btn o" id="cp">Copy Address</span></div></div></section>
 
+<section id="rsvp"><h2 class="t">RSVP</h2><div class="orn"></div><p class="sm" style="max-width:290px">Your presence and blessings mean the world to us. Kindly let us know if you can join the celebrations.</p>
+<div class="rs-f"><label class="l">Your Name</label><input id="rn" type="text" placeholder="Full name" autocomplete="name">
+<label class="l">Will you attend?</label><div class="chips" id="ra"><span class="chip" data-v="yes">Joyfully Accept</span><span class="chip" data-v="no">Regretfully Decline</span></div>
+<div id="rx" style="display:none"><label class="l">Number of guests (including you)</label><div class="stp"><b id="rm">−</b><span id="rc">1</span><b id="rp">+</b></div>
+<label class="l">Functions you will attend</label><div class="chips" id="rf"><span class="chip">Haldi</span><span class="chip">Baraat</span><span class="chip">Wedding &amp; Pheras</span><span class="chip">Reception</span></div></div>
+<label class="l">Message (optional)</label><textarea id="rnote" rows="2" placeholder="Your wishes or any note for us"></textarea>
+<div id="rb"></div></div></section>
+  
 <section id="s8"><svg class="gn" style="width:64px;height:64px"><use href="#gan"/></svg><div class="orn"></div>
 <h2 class="pf" style="font-size:clamp(26px,7.4vw,34px);line-height:1.3;font-weight:600;max-width:300px">WE CAN’T WAIT TO CELEBRATE WITH YOU!</h2><div class="orn"></div>
 <p class="pf" style="font-style:italic;font-size:17px;margin-top:6px">With love,<br>The Banerjee Family</p>
@@ -249,4 +267,16 @@ document.querySelectorAll('.hs').forEach(t=>{let d=0,x,s;t.addEventListener('poi
 // copy
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
 $('#cp').onclick=()=>{const ok=()=>toast('Address copied');const fb=()=>{const a=document.createElement('textarea');a.value=ADDR;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast(ADDR)}a.remove()};if(navigator.clipboard)navigator.clipboard.writeText(ADDR).then(ok,fb);else fb()};
+const RS=[['Mr. X','911234567890'],['Mr. Y','912345678901']];
+(()=>{const st={a:'',n:1},q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+all('#ra .chip').forEach(c=>c.onclick=()=>{st.a=c.dataset.v;all('#ra .chip').forEach(x=>x.classList.toggle('on',x==c));q('#rx').style.display=st.a=='yes'?'block':'none'});
+all('#rf .chip').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
+q('#rm').onclick=()=>{st.n=Math.max(1,st.n-1);q('#rc').textContent=st.n};q('#rp').onclick=()=>{st.n=Math.min(10,st.n+1);q('#rc').textContent=st.n};
+q('#rb').innerHTML=RS.map((r,i)=>`<span class="btn" data-i="${i}">Send to ${r[0]} on WhatsApp</span>`).join('');
+q('#rb').onclick=e=>{const b=e.target.closest('.btn');if(!b)return;const r=RS[b.dataset.i],name=q('#rn').value.trim();
+if(!name)return toast('Please enter your name');if(!st.a)return toast('Please choose Accept or Decline');
+let m=`Hello ${r[0]}, this is ${name}.\n`;
+if(st.a=='yes'){const f=all('#rf .chip.on').map(x=>x.textContent);m+=`I will be happy to attend the wedding of Suparno & Olivia.\nNumber of guests (including me): ${st.n}\n`+(f.length?`Functions: ${f.join(', ')}\n`:'')}else m+=`I am sorry, I will not be able to attend the wedding of Suparno & Olivia.\n`;
+const n=q('#rnote').value.trim();if(n)m+=`Message: ${n}\n`;
+window.open('https://wa.me/'+r[1]+'?text='+encodeURIComponent(m),'_blank')}})();
 </script></body></html>
