@@ -142,10 +142,10 @@ h2.t{font:600 clamp(24px,7vw,32px) 'Playfair Display',serif;margin-bottom:6px}
 <svg class="gn"><use href="#gan"/></svg>
 <p class="sm" style="color:var(--gl)">॥ श्री गणेशाय नमः ॥</p>
 <p class="tg">Together with Their Families</p>
-<h2 class="nm" id="n2"></h2>
+<h2 class="nm" id="n1"></h2>
 <p class="sm">S/o Shri Partha Sarathi Bandyopadhyay <br>&amp; <br>Smt. Manasi Bandyopadhyay</p>
 <div id="amp">&amp;</div>
-<h2 class="nm" id="n1"></h2>
+<h2 class="nm" id="n2"></h2>
 <p class="sm">D/o Shri Falguni Mukherjee <br>&amp; <br>Smt. Parna Mukherjee</p>
 <p class="sm">Loving sister of Adwitiya Mukherjee</p>
 <p class="sm"> </p>
@@ -202,7 +202,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause();
 let opened=0,typed=0;
 function tw(e,t,cb){let i=0;const k=setInterval(()=>{e.textContent=t.slice(0,++i);if(i>=t.length){clearInterval(k);cb&&cb()}},95)}
 function openEnv(){if(opened)return;opened=1;$('#intro').classList.add('go');mkAudio();play();petals(28);
-setTimeout(()=>{$('#intro').classList.add('fade');$('#app').classList.remove('lock');$('#mus').style.display='flex';$('#s2').classList.add('in');setTimeout(()=>{typed=1;tw($('#n1'),'Olivia Mukherjee',()=>{$('#amp').classList.add('on');setTimeout(()=>tw($('#n2'),'Suparno Banerjee'),500)})},700)},1900);
+setTimeout(()=>{$('#intro').classList.add('fade');$('#app').classList.remove('lock');$('#mus').style.display='flex';$('#s2').classList.add('in');setTimeout(()=>{typed=1;tw($('#n1'),'Suparno Banerjee',()=>{$('#amp').classList.add('on');setTimeout(()=>tw($('#n2'),'Olivia Mukherjee'),500)})},700)},1900);
 setTimeout(()=>$('#intro').remove(),3500)}
 $('#intro').onclick=openEnv;
 // reveal
