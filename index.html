@@ -267,7 +267,7 @@ document.querySelectorAll('.hs').forEach(t=>{let d=0,x,s;t.addEventListener('poi
 // copy
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
 $('#cp').onclick=()=>{const ok=()=>toast('Address copied');const fb=()=>{const a=document.createElement('textarea');a.value=ADDR;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast(ADDR)}a.remove()};if(navigator.clipboard)navigator.clipboard.writeText(ADDR).then(ok,fb);else fb()};
-const RS=[['Mr. X','911234567890'],['Mr. Y','912345678901']];
+const RS=[['Suparno Banerjee','+91 7300434756'],['Partha Sarathi Bandyopadhyay','+91 9259119204']];
 (()=>{const st={a:'',n:1},q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 all('#ra .chip').forEach(c=>c.onclick=()=>{st.a=c.dataset.v;all('#ra .chip').forEach(x=>x.classList.toggle('on',x==c));q('#rx').style.display=st.a=='yes'?'block':'none'});
 all('#rf .chip').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
