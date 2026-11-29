@@ -152,7 +152,7 @@ h2.t{font:600 clamp(24px,7vw,32px) 'Playfair Display',serif;margin-bottom:6px}
 <a class="btn" id="cal" target="_blank" rel="noopener">Add to Calendar</a><br><a class="sm" id="ics" href="#" style="color:#9b7a2c">Apple / Outlook (.ics)</a></div></div>
 <div class="rod" style="position:relative"><div class="ts" id="ts"><i></i><u></u><b></b></div><span class="fg">👇</span></div></div></section>
 
-<section id="s4"><h2 class="t">Wedding Functions</h2><div class="orn"></div><div class="hs" id="trk"></div><p class="sm" style="margin-top:8px">Swipe to see all functions</p></section>
+<section id="s4"><h2 class="t">Wedding Functions</h2><div class="orn"></div><div class="hs" id="trk"></div><p class="sm" style="margin-top:10px">Swipe to see all functions</p></section>
 
 <section id="s5"><h2 class="t">Our Story</h2><div class="orn"></div><div class="hs" id="gl"></div><div class="dots" id="dots"></div></section>
 
@@ -174,7 +174,7 @@ h2.t{font:600 clamp(24px,7vw,32px) 'Playfair Display',serif;margin-bottom:6px}
 </div></div>
 
 <script>
-const D={"e":"envelope.jpg","p":["photo1.jpg", "photo2.jpg", "photo3.jpg", "photo4.jpg", "photo5.jpg", "photo6.jpg"]};
+const D={"e":"envelope.jpg","h":"haldi.png","p":["photo1.jpg", "photo2.jpg", "photo3.jpg", "photo4.jpg", "photo5.jpg", "photo6.jpg"]};
 const $=s=>document.querySelector(s),ADDR='Kulti Club, Kulti, West Bengal';
 const mar=(st,sh)=>{const n=sh?3:5,h=24+n*28;let c='';for(let i=0;i<n;i++)c+=`<use href="#mg" x="2" y="${20+i*28}" width="26" height="26"/>`;return `<svg class="dc mg" style="top:0;${st}" width="30" height="${h}" viewBox="0 0 30 ${h}"><line x1="15" y1="0" x2="15" y2="${h}" stroke="#8a6a1c"/>${c}</svg>`};
 const ro=(st,rot)=>`<svg class="dc rs" style="${st};transform:rotate(${rot}deg)" viewBox="0 0 100 100"><use href="#rose"/></svg>`;
@@ -218,7 +218,8 @@ $('#ics').onclick=e=>{e.preventDefault();const s=['BEGIN:VCALENDAR','VERSION:2.0
 // functions carousel
 const mgs=(n,f)=>{let s='';for(let i=0;i<n;i++)s+=`<use href="#mg" x="${6+i*(188/(n-1)-4)}" y="${f(i)}" width="26" height="26"/>`;return s};
 const IL={
-h:`<rect width="200" height="110" fill="#fff1b8"/>${mgs(7,i=>6+Math.sin(i/6*3.14)*20)}${mgs(6,i=>38+Math.sin(i/5*3.14)*18)}<path d="M62 78q38 40 76 0z" fill="#e8a200"/><ellipse cx="100" cy="78" rx="38" ry="7" fill="#f6c21a"/>`,
+//h:`<rect width="200" height="110" fill="#fff1b8"/>${mgs(7,i=>6+Math.sin(i/6*3.14)*20)}${mgs(6,i=>38+Math.sin(i/5*3.14)*18)}<path d="M62 78q38 40 76 0z" fill="#e8a200"/><ellipse cx="100" cy="78" rx="38" ry="7" fill="#f6c21a"/>`,
+h:`<image href="${D.h}" x="0" y="0" width="200" height="110" preserveAspectRatio="xMidYMid meet"/>`,
 b:`<rect width="200" height="110" fill="#ffe3d0"/>${mgs(7,i=>4+Math.sin(i/6*3.14)*16)}<path d="M54 32l34 24M146 32l-34 24" stroke="#6b4a12" stroke-width="4" stroke-linecap="round"/><rect x="62" y="44" width="76" height="46" rx="22" fill="#8a2a3d" stroke="#c9a24b" stroke-width="3"/><path d="M72 54l56 26M128 54l-56 26M66 67h68" stroke="#f0d98f" stroke-width="2"/>`,
 w:`<rect width="200" height="110" fill="#fde3e6"/><rect y="94" width="200" height="16" fill="#c98a4a"/><path d="M28 28h144l-14-18H42z" fill="#8a2a3d" stroke="#c9a24b" stroke-width="2"/><path d="M28 28q10 12 20 0t20 0t20 0t20 0t20 0t20 0t20 0" fill="#f0b04a"/><g fill="#c9a24b"><rect x="32" y="30" width="6" height="64"/><rect x="162" y="30" width="6" height="64"/><rect x="68" y="30" width="5" height="64"/><rect x="127" y="30" width="5" height="64"/></g><rect x="80" y="86" width="40" height="8" fill="#8a5a14"/><path d="M100 48c15 15 15 30 0 38c-15-8-15-23 0-38z" fill="#ff8a1f"/><path d="M100 64c6 6 6 14 0 20c-6-6-6-14 0-20z" fill="#ffd25a"/>`,
 r:`<rect width="200" height="110" fill="#4d1220"/><path d="M0 14q50 22 100 0t100 0" fill="none" stroke="#f0d98f" stroke-width="1.5"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<circle cx="${14+i*21}" cy="${22+Math.sin(i*1.6)*8}" r="2.4" fill="#ffe9a8"/>`).join('')}<path d="M100 0v26" stroke="#c9a24b"/><path d="M72 46q28-30 56 0z" fill="#c9a24b"/><path d="M80 46v14M100 46v20M120 46v14" stroke="#ffe9a8" stroke-width="3"/><circle cx="80" cy="64" r="3" fill="#ffd25a"/><circle cx="100" cy="70" r="3" fill="#ffd25a"/><circle cx="120" cy="64" r="3" fill="#ffd25a"/><use href="#rose" x="2" y="58" width="52" height="52"/><use href="#rose" x="146" y="58" width="52" height="52"/>`};
