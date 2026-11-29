@@ -172,7 +172,7 @@ h2.t{font:600 clamp(24px,7vw,32px) 'Playfair Display',serif;margin-bottom:6px}
 </div></div>
 
 <script>
-const D={"e":"photos/envelope.jpg","p":["photos/photo1.jpg", "photos/photo2.jpg", "photos/photo3.jpg", "photos/photo4.jpg", "photos/photo5.jpg", "photos/photo6.jpg"]};
+const D={"e":"envelope.jpg","p":["photo1.jpg", "photo2.jpg", "photo3.jpg", "photo4.jpg", "photo5.jpg", "photo6.jpg"]};
 const $=s=>document.querySelector(s),ADDR='Kulti Club, Kulti, West Bengal';
 const mar=(st,sh)=>{const n=sh?3:5,h=24+n*28;let c='';for(let i=0;i<n;i++)c+=`<use href="#mg" x="2" y="${20+i*28}" width="26" height="26"/>`;return `<svg class="dc mg" style="top:0;${st}" width="30" height="${h}" viewBox="0 0 30 ${h}"><line x1="15" y1="0" x2="15" y2="${h}" stroke="#8a6a1c"/>${c}</svg>`};
 const ro=(st,rot)=>`<svg class="dc rs" style="${st};transform:rotate(${rot}deg)" viewBox="0 0 100 100"><use href="#rose"/></svg>`;
