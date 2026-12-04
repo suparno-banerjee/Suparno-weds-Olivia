@@ -184,13 +184,10 @@ h2.t{font:600 clamp(24px,7vw,32px) 'Playfair Display',serif;margin-bottom:6px}
 <p class="sm" style="font-size:10px;color:#9b7a2c">Tap the map to open Google Maps</p>
 <div style="margin-top:8px"><a class="btn" href="https://maps.app.goo.gl/7ub1khFaqeYFMUb9A" target="_blank" rel="noopener">Get Directions</a><span class="btn o" id="cp">Copy Address</span></div></div></section>
 
-<section id="rsvp"><h2 class="t">RSVP</h2><div class="orn"></div><p class="sm" style="max-width:290px">Your presence and blessings mean the world to us. Kindly let us know if you can join the celebrations.</p>
-<div class="rs-f"><label class="l">Your Name</label><input id="rn" type="text" placeholder="Full name" autocomplete="name">
-<label class="l">Will you attend?</label><div class="chips" id="ra"><span class="chip" data-v="yes">Joyfully Accept</span><span class="chip" data-v="no">Regretfully Decline</span></div>
-<div id="rx" style="display:none"><label class="l">Number of guests (including you)</label><div class="stp"><b id="rm">−</b><span id="rc">1</span><b id="rp">+</b></div>
-<label class="l">Functions you will attend</label><div class="chips" id="rf"><span class="chip">Haldi</span><span class="chip">Baraat</span><span class="chip">Wedding &amp; Pheras</span><span class="chip">Reception</span></div></div>
-<label class="l">Message (optional)</label><textarea id="rnote" rows="2" placeholder="Your wishes or any note for us"></textarea>
-<div id="rb"></div></div></section>
+<section id="rsvp"><h2 class="t">RSVP</h2><div class="orn"></div><p class="sm" style="max-width:290px">Your presence and blessings mean the world to us. Kindly let us know when you plan to arrive.</p>
+<div class="rs-f"><label class="l" for="rn">Your Name</label><input id="rn" type="text" placeholder="Full name" autocomplete="name">
+<label class="l" for="rd">Arrival date</label><input id="rd" type="date"><label class="l">Number of guests (including you)</label><div class="stp"><b id="rm">−</b><span id="rc">1</span><b id="rp">+</b></div>
+<label class="l" for="rnote">Message (optional)</label><textarea id="rnote" rows="2" placeholder="Your wishes or any note for us"></textarea><div id="rb"></div></div></section>
   
 <section id="s8"><svg class="gn" style="width:64px;height:64px"><use href="#gan"/></svg><div class="orn"></div>
 <h2 class="pf" style="font-size:clamp(26px,7.4vw,34px);line-height:1.3;font-weight:600;max-width:300px">WE CAN’T WAIT TO CELEBRATE WITH YOU!</h2><div class="orn"></div>
@@ -268,15 +265,48 @@ document.querySelectorAll('.hs').forEach(t=>{let d=0,x,s;t.addEventListener('poi
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
 $('#cp').onclick=()=>{const ok=()=>toast('Address copied');const fb=()=>{const a=document.createElement('textarea');a.value=ADDR;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast(ADDR)}a.remove()};if(navigator.clipboard)navigator.clipboard.writeText(ADDR).then(ok,fb);else fb()};
 const RS=[['Suparno Banerjee','+91 7300434756'],['Partha Sarathi Bandyopadhyay','+91 9259119204']];
-(()=>{const st={a:'',n:1},q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
-all('#ra .chip').forEach(c=>c.onclick=()=>{st.a=c.dataset.v;all('#ra .chip').forEach(x=>x.classList.toggle('on',x==c));q('#rx').style.display=st.a=='yes'?'block':'none'});
-all('#rf .chip').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
-q('#rm').onclick=()=>{st.n=Math.max(1,st.n-1);q('#rc').textContent=st.n};q('#rp').onclick=()=>{st.n=Math.min(10,st.n+1);q('#rc').textContent=st.n};
-q('#rb').innerHTML=RS.map((r,i)=>`<span class="btn" data-i="${i}">Send to ${r[0]} on WhatsApp</span>`).join('');
-q('#rb').onclick=e=>{const b=e.target.closest('.btn');if(!b)return;const r=RS[b.dataset.i],name=q('#rn').value.trim();
-if(!name)return toast('Please enter your name');if(!st.a)return toast('Please choose Accept or Decline');
-let m=`Hello ${r[0]}, this is ${name}.\n`;
-if(st.a=='yes'){const f=all('#rf .chip.on').map(x=>x.textContent);m+=`I will be happy to attend the wedding of Suparno & Olivia.\nNumber of guests (including me): ${st.n}\n`+(f.length?`Functions: ${f.join(', ')}\n`:'')}else m+=`I am sorry, I will not be able to attend the wedding of Suparno & Olivia.\n`;
-const n=q('#rnote').value.trim();if(n)m+=`Message: ${n}\n`;
-window.open('https://wa.me/'+r[1]+'?text='+encodeURIComponent(m),'_blank')}})();
+(()=>{
+  const st={n:1};
+  const q=s=>document.querySelector(s);
+
+  q('#rm').onclick=()=>{
+    st.n=Math.max(1,st.n-1);
+    q('#rc').textContent=st.n;
+  };
+
+  q('#rp').onclick=()=>{
+    st.n=Math.min(10,st.n+1);
+    q('#rc').textContent=st.n;
+  };
+
+  q('#rb').innerHTML=RS.map((r,i)=>
+    `<span class="btn" data-i="${i}">Send to ${r[0]} on WhatsApp</span>`
+  ).join('');
+
+  function sendRsvp(e){
+    const b=e.target.closest('.btn');
+    if(!b)return;
+
+    const r=RS[b.dataset.i];
+    const name=q('#rn').value.trim();
+    const date=q('#rd').value;
+
+    if(!name)return toast('Please enter your name');
+    if(!date)return toast('Please select your arrival date');
+
+    const arrivalDate=date.split('-').reverse().join('/');
+    let m=`Hello ${r[0]}, this is ${name}.\n`;
+    m+=`I plan to arrive on ${arrivalDate}.\nNumber of guests (including me): ${st.n}\n`;
+
+    const note=q('#rnote').value.trim();
+    if(note)m+=`Message: ${note}\n`;
+
+    window.open(
+      'https://wa.me/'+r[1]+'?text='+encodeURIComponent(m),
+      '_blank'
+    );
+  }
+
+  q('#rb').addEventListener('click',sendRsvp);
+})();
 </script></body></html>
