@@ -186,7 +186,7 @@ h2.t{font:600 clamp(24px,7vw,32px) 'Playfair Display',serif;margin-bottom:6px}
 <div style="margin-top:8px"><a class="btn" href="https://maps.app.goo.gl/7ub1khFaqeYFMUb9A" target="_blank" rel="noopener">Get Directions</a><span class="btn o" id="cp">Copy Address</span></div></div></section>
 
 <section id="rsvp"><h2 class="t">RSVP</h2><div class="orn"></div><p class="sm" style="max-width:290px">Your presence and blessings mean the world to us. Kindly let us know when you plan to arrive.</p>
-<div class="rs-f"><label class="l" for="rn">Your Name</label><input id="rn" type="text" placeholder="Full name" autocomplete="name">
+<!-- <div class="rs-f"><label class="l" for="rn">Your Name</label><input id="rn" type="text" placeholder="Full name" autocomplete="name"> -->
 <label class="l" for="rd">Arrival date</label><input id="rd" type="date"><label class="l" for="rnote">Message (optional)</label><textarea id="rnote" rows="2" placeholder="Your wishes or any note for us"></textarea><div id="rb"></div></div></section>
   
 <section id="s8"><svg class="gn" style="width:64px;height:64px"><use href="#gan"/></svg><div class="orn"></div>
@@ -280,11 +280,11 @@ const RS=[['Suparno Banerjee','+91 7300434756'],['Partha Sarathi Bandyopadhyay',
     const name=q('#rn').value.trim();
     const date=q('#rd').value;
 
-    if(!name)return toast('Please enter your name');
+    // if(!name)return toast('Please enter your name');
     if(!date)return toast('Please select your arrival date');
 
     const arrivalDate=date.split('-').reverse().join('/');
-    let m=`Hello ${r[0]}, this is ${name}.\n`;
+    let m=`Hello ${r[0]}, I would love to join the wedding of Suparno & Olivia\n`;
     m+=`I plan to arrive on ${arrivalDate}.\n`;
 
     const note=q('#rnote').value.trim();
